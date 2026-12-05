@@ -10,6 +10,7 @@ import Register from './pages/auth/Register'
 const App = () => {
   return (
     <>
+    <div className="main-background" style={{ minHeight: "100vh" }}>
         <BrowserRouter>
           <Navbar />
           <Routes>
@@ -20,6 +21,7 @@ const App = () => {
             <Route path='/register' element={<Register />} />
           </Routes>
         </BrowserRouter>
+    </div>
     </>
   )
 }

@@ -2,9 +2,9 @@
   "users": [
     {
       "id": "1",
-      "name": "Rahul Patil",
-      "email": "rahul@gmail.com",
-      "password": "rahul123",
+      "name": "jay",
+      "email": "jay@gmail.com",
+      "password": "Jay@9322",
       "role": "user",
       "village": "Lingdeo"
     },
@@ -55,6 +55,22 @@
       "village": "Dharashiv",
       "role": "user",
       "id": "zg-8sCgRII0"
+    },
+    {
+      "name": "Prasad",
+      "email": "prasad@gmail.com",
+      "password": "Prasad@9322",
+      "village": "Shrigonda",
+      "role": "user",
+      "id": "iXQKg4ZGukE"
+    },
+    {
+      "name": "Adesh",
+      "email": "adesh@gmail.com",
+      "password": "Adesh@9322",
+      "village": "Lingdeo",
+      "role": "user",
+      "id": "RNJqyiO7EME"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

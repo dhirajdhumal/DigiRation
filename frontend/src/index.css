@@ -1,0 +1,240 @@
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
+
+/* ===== Background Colors ===== */
+
+.main-background {
+    background-color: #F1DABF;
+}
+
+.navbar-background {
+    background-color: #362417;
+}
+
+.sidebar-background {
+    background-color: #362417;
+}
+
+.card-background {
+    background-color: #FFFBFF;
+}
+
+.secondary-background {
+    background-color: #92817A;
+}
+
+.dark-background {
+    background-color: #000500;
+}
+
+
+/* ===== Text Colors ===== */
+
+.primary-text {
+    color: #000500;
+}
+
+.heading-text {
+    color: #362417;
+}
+
+.secondary-text {
+    color: #92817A;
+}
+
+.light-text {
+    color: #FFFBFF;
+}
+
+.accent-text {
+    color: #F1DABF;
+}
+
+
+/* ===== Buttons ===== */
+
+.primary-button {
+    background-color: #362417;
+    color: #FFFBFF;
+    border: 1px solid #362417;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background-color: #000500;
+    border-color: #000500;
+    color: #FFFBFF;
+}
+
+.secondary-button {
+    background-color: #92817A;
+    color: #FFFBFF;
+    border: 1px solid #92817A;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background-color: #362417;
+    border-color: #362417;
+}
+
+.outline-button {
+    background-color: transparent;
+    color: #362417;
+    border: 1px solid #362417;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.outline-button:hover {
+    background-color: #362417;
+    color: #FFFBFF;
+}
+
+
+/* ===== Navbar ===== */
+
+.navbar-custom {
+    background-color: #362417;
+    color: #FFFBFF;
+}
+
+.navbar-link {
+    color: #FFFBFF;
+    text-decoration: none;
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+    color: #F1DABF;
+}
+
+
+/* Navbar Button */
+.navbar-button {
+    background-color: #F1DABF;
+    color: #362417;
+    border: 1px solid #F1DABF;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.navbar-button:hover {
+    background-color: #FFFBFF;
+    color: #362417;
+    border-color: #FFFBFF;
+}
+
+/* Navbar Outline Button */
+.navbar-outline-button {
+    background-color: transparent;
+    color: #FFFBFF;
+    border: 1px solid #F1DABF;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.navbar-outline-button:hover {
+    background-color: #F1DABF;
+    color: #362417;
+}
+
+
+/* ===== Cards ===== */
+
+.dashboard-card {
+    background-color: #FFFBFF;
+    color: #000500;
+    border: 1px solid #92817A;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card-title {
+    color: #362417;
+}
+
+.card-description {
+    color: #000500;
+}
+
+
+/* ===== Forms ===== */
+
+.form-container {
+    background-color: #FFFBFF;
+    border: 1px solid #92817A;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.form-label {
+    color: #362417;
+    font-weight: 600;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px 12px;
+    color: #000500;
+    background-color: #FFFBFF;
+    border: 1px solid #92817A;
+    border-radius: 6px;
+}
+
+.form-input:focus {
+    outline: 2px solid #362417;    
+}
+
+
+/* ===== Tables ===== */
+
+.table-header {
+    background-color: #362417;
+    color: #FFFBFF;
+}
+
+.table-row {
+    background-color: #FFFBFF;
+    color: #000500;
+}
+
+.table-row:hover {
+    background-color: #F1DABF;
+}
+
+
+/* ===== Borders ===== */
+
+.primary-border {
+    border: 1px solid #362417;
+}
+
+.secondary-border {
+    border: 1px solid #92817A;
+}
+
+
+/* ===== Footer ===== */
+
+.footer-custom {
+    background-color: #362417;
+    color: #FFFBFF;
+}

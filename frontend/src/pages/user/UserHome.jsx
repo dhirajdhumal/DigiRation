@@ -1,9 +1,11 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { AuthContext } from '../../context/auth-context/AuthContextProvider'
 
 const UserHome = () => {
+  const {user} = useContext(AuthContext)
   return (
     <div>
-        Welcome User
+        User - Welcome {user && user.name}
     </div>
   )
 }

@@ -1,104 +1,115 @@
-import { useState } from 'react'
-import { Link, useNavigate,  } from 'react-router-dom'
-import { useForm } from 'react-hook-form'
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
 
 const Register = () => {
-    const navigate = useNavigate();
-  const [message, setMessage] = useState('')
+  const navigate = useNavigate();
+  const [message, setMessage] = useState("");
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm()
+  } = useForm();
 
   const onSubmit = async (data) => {
-    setMessage('')
+    setMessage("");
 
     try {
-      const response = await fetch('http://localhost:3000/users', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, role: 'User' }),
-      })
+      const response = await fetch("http://localhost:3000/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, role: "user" }),
+      });
 
       if (!response.ok) {
-        throw new Error(`Registration request failed (${response.status})`)
+        throw new Error(`Registration request failed (${response.status})`);
       }
 
-      navigate('/');
-      setMessage('Registration successful. You can now log in.')
+      navigate("/");
+      setMessage("Registration successful. You can now log in.");
     } catch (error) {
-      console.error('Registration failed:', error)
-      setMessage('Registration failed. Please try again.')
+      console.error("Registration failed:", error);
+      setMessage("Registration failed. Please try again.");
     }
-  }
+  };
 
   return (
-    <main>
-      <h1>Register</h1>
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+    <div
+      className="d-flex justify-content-center align-items-center"
+      style={{ minHeight: "100vh" }}
+    >
+      <div className="col-lg-3 card-background rounded shadow p-4 mb-5">
         <div>
-          <label htmlFor="name">Name</label>
-          <input
-            id="name"
-            {...register('name', { required: 'Name is required' })}
-          />
-          <p role="alert">{errors.name?.message}</p>
+          <h3 className="text-center primary-text fw-bold">Register</h3>
         </div>
+        <form className="" onSubmit={handleSubmit(onSubmit)} noValidate>
+          <div>
+            <p className="form-label">Name</p>
+            <input
+              className="form-input"
+              id="name"
+              {...register("name", { required: "Name is required" })}
+            />
+            <p role="alert">{errors.name?.message}</p>
+          </div>
 
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            {...register('email', {
-              required: 'Email is required',
-              pattern: {
-                value: /^\S+@\S+\.\S+$/,
-                message: 'Enter a valid email address',
-              },
-            })}
-          />
-          <p role="alert">{errors.email?.message}</p>
-        </div>
+          <div>
+            <p className="form-label">Email</p>
+            <input
+            className="form-input"
+              id="email"
+              type="email"
+              {...register("email", {
+                required: "Email is required",
+                pattern: {
+                  value: /^\S+@\S+\.\S+$/,
+                  message: "Enter a valid email address",
+                },
+              })}
+            />
+            <p role="alert">{errors.email?.message}</p>
+          </div>
 
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            {...register('password', {
-              required: 'Password is required',
-              minLength: {
-                value: 6,
-                message: 'Password must be at least 6 characters',
-              },
-            })}
-          />
-          <p role="alert">{errors.password?.message}</p>
-        </div>
+          <div>
+            <p className="form-label">Password</p>
+            <input
+            className="form-input"
+              id="password"
+              type="password"
+              {...register("password", {
+                required: "Password is required",
+                minLength: {
+                  value: 6,
+                  message: "Password must be at least 6 characters",
+                },
+              })}
+            />
+            <p role="alert">{errors.password?.message}</p>
+          </div>
 
-        <div>
-          <label htmlFor="village">Village</label>
-          <input
-            id="village"
-            {...register('village', { required: 'Village is required' })}
-          />
-          <p role="alert">{errors.village?.message}</p>
-        </div>
+          <div>
+            <p className="form-label">Village</p>
+            <input
+            className="form-input"
+              id="village"
+              {...register("village", { required: "Village is required" })}
+            />
+            <p role="alert">{errors.village?.message}</p>
+          </div>
 
-        <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Registering...' : 'Register'}
-        </button>
-      </form>
+          <button className="primary-button w-100" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Registering..." : "Register"}
+          </button>
+        </form>
 
-      {message && <p role="status">{message}</p>}
-      <p>
-        Already registered? <Link to="/">Log in</Link>
-      </p>
-    </main>
-  )
-}
+        {message && <p role="status">{message}</p>}
+        <p className="mt-3 mb-0 secondary-text text-center">
+             Already registered? <Link className="text-decoration-none primary-text" to="/">Login</Link>
+        </p>
+      </div>
+    </div>
+  );
+};
 
-export default Register
+export default Register;

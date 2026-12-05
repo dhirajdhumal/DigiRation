@@ -1,11 +1,18 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { AuthContext } from '../../context/auth-context/AuthContextProvider';
 
 const AdminHome = () => {
+  const {user} = useContext(AuthContext);
   return (
-    <div>
-      Welcome Admin
-    </div>
+    <>
+      {!user || user.role !== "admin" ? (
+        <div>Access Denied</div>
+      ) : (
+        <div>
+          Welcome Admin
+        </div>
+      )}
+    </>
   )
 }
-
 export default AdminHome

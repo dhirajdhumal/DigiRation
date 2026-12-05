@@ -12,14 +12,14 @@ const Navbar = () => {
 
   return (
     <>
-        <div style={{display: "flex", gap: "50px"}}>
-            {user && user.role === "user" && <Link to={'/user-home'}>User</Link>}
-            {user && user.role === "admin" && <Link to={'/admin-home'}>Admin</Link>}
-            {user && user.role === "village-admin" && <Link to={'/village-admin-home'}>Village Admin</Link>}
+        <div className='navbar-background p-2 d-flex align-items-center justify-content-end gap-3'>
+            {user && user.role === "user" && <Link className='navbar-link' to={'/user-home'}>User</Link>}
+            {user && user.role === "admin" && <Link className='navbar-link' to={'/admin-home'}>Admin</Link>}
+            {user && user.role === "village-admin" && <Link className='navbar-link' to={'/village-admin-home'}>Village Admin</Link>}
             {user ? (
-                <Link to={'/'} onClick={logout}>Logout</Link>
+                <Link className='navbar-button' to={'/'} onClick={logout}>Logout</Link>
             ) : (
-                <Link to={'/'}>Login</Link>
+                <Link className='navbar-link navbar-button' to={'/'}>Login</Link>
             )}
         </div>
     </>
