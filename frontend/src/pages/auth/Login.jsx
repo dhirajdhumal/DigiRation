@@ -16,7 +16,7 @@ export default function Login() {
 
   useEffect(() => {
     const fetchUers = async () => {
-      const response = await fetch("http://localhost:3000/users");
+      const response = await fetch("https://digiration-api.onrender.com/users");
       const data = await response.json();
       setUsers(data);
     };
