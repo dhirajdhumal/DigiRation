@@ -16,6 +16,16 @@ const Register = () => {
     setMessage("");
 
     try {
+
+      const users = await fetch("https://digiration-api.onrender.com/users")
+      const userData = await users.json();
+      const existingUser = userData.find((user) => user.email === data.email);
+
+      if (existingUser) {
+        setMessage("User already exists. Please use a different email.");
+        return;
+      }
+
       const response = await fetch("https://digiration-api.onrender.com/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -26,7 +36,10 @@ const Register = () => {
         throw new Error(`Registration request failed (${response.status})`);
       }
 
-      navigate("/");
+      setTimeout(() => {
+        navigate("/");
+      }, 2000); // Navigate after 2 seconds
+      // reset(); // Reset the form fields
       setMessage("Registration successful. You can now log in.");
     } catch (error) {
       console.error("Registration failed:", error);

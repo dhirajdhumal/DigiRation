@@ -6,7 +6,7 @@ import { AuthContext } from "../../context/auth-context/AuthContextProvider";
 export default function Login() {
   const navigate = useNavigate();
   const { setUser } = useContext(AuthContext);
-  const [users, setUsers] = useState([]);
+  const [message, setMessage] = useState("");
 
   const {
     register,
@@ -14,43 +14,43 @@ export default function Login() {
     formState: { errors },
   } = useForm();
 
-  useEffect(() => {
-    const fetchUers = async () => {
-      const response = await fetch("https://digiration-api.onrender.com/users");
-      const data = await response.json();
-      setUsers(data);
-    };
-    fetchUers();
-  }, []);
-
-  const login = (data) => {
-    const existingUser = users.find(
-      (user) => user.email === data.email && user.password === data.password,
-    );
-    if (existingUser && existingUser.role === "user") {
-      localStorage.setItem("loggedInUser", JSON.stringify(existingUser));
-      setUser(existingUser);
-      navigate("/user-home");
-    } else if (existingUser && existingUser.role === "village-admin") {
-      localStorage.setItem("loggedInUser", JSON.stringify(existingUser));
-      setUser(existingUser);
-      navigate("/village-admin-home");
-    } else if (existingUser && existingUser.role === "admin") {
-      localStorage.setItem("loggedInUser", JSON.stringify(existingUser));
-      setUser(existingUser);
-      navigate("/admin-home");
-    } else {
-      console.log("Invalid credentials");
+  const login = async(data) => {
+    try {
+      setMessage(""); // Clear previous messages
+      const response = await fetch(`https://digiration-api.onrender.com/users`);
+      if (!response.ok) { 
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const user = await response.json();
+      const existingUser = user.find((user) => user.email === data.email && user.password === data.password);
+      if (existingUser && existingUser.role === "user") {
+        localStorage.setItem("loggedInUser", JSON.stringify(existingUser));
+        setUser(existingUser);
+        navigate("/user-home");
+      } else if (existingUser && existingUser.role === "village-admin") {
+        localStorage.setItem("loggedInUser", JSON.stringify(existingUser));
+        setUser(existingUser);
+        navigate("/village-admin-home");
+      } else if (existingUser && existingUser.role === "admin") {
+        localStorage.setItem("loggedInUser", JSON.stringify(existingUser));
+        setUser(existingUser);
+        navigate("/admin-home");
+      } else {
+        setMessage("Invalid credentials. Please check your email and password");
+      }
+    } catch (error) {
+      setMessage(error.message == "Failed to fetch" ? "Network error. Please check your connection." : error.message);
     }
   };
 
   return (
     <>
       <div className="d-flex justify-content-center align-items-center" style={{ minHeight: "100vh" }}>
-        <div className="col-lg-3 card-background rounded shadow p-4 mb-5">
+        <div className="col-lg-3 card-background rounded p-4 mb-5">
           <div>
             <h3 className="text-center primary-text fw-bold">Login</h3>
           </div>
+          {message && <p className="text-danger">{message}</p>}
           <form
             className=""
             onSubmit={handleSubmit(login)}
