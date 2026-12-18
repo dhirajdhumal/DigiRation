@@ -52,7 +52,7 @@ const Register = () => {
       className="d-flex justify-content-center align-items-center"
       style={{ minHeight: "100vh" }}
     >
-      <div className="col-lg-3 card-background rounded shadow p-4 mb-5">
+      <div className="col-lg-3 card-background rounded p-4 mb-5">
         <div>
           <h3 className="text-center primary-text fw-bold">Register</h3>
         </div>
