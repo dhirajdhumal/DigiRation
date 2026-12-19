@@ -61,7 +61,7 @@
       "email": "prasad@gmail.com",
       "password": "Prasad@9322",
       "village": "Shrigonda",
-      "role": "user",
+      "role": "village-admin",
       "id": "iXQKg4ZGukE"
     },
     {
@@ -73,5 +73,5 @@
       "id": "RNJqyiO7EME"
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+  "notifications": []
 }
