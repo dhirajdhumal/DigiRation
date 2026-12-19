@@ -73,9 +73,150 @@
       "id": "RNJqyiO7EME"
     }
   ],
-  "notifications": [],
-  "stock": [],
-  "distributionRecords": [],
+  "notifications": [
+    {
+      "id": "n1",
+      "title": "Monthly ration distribution",
+      "message": "Monthly ration distribution is scheduled for December 22. Please carry your ration card.",
+      "audience": "all-users",
+      "village": "",
+      "createdAt": "2026-12-18T08:00:00.000Z",
+      "updatedAt": "2026-12-18T08:00:00.000Z"
+    },
+    {
+      "id": "n2",
+      "title": "Stock verification meeting",
+      "message": "All village admins must attend the monthly stock verification meeting on December 21.",
+      "audience": "village-admins",
+      "village": "",
+      "createdAt": "2026-12-17T10:30:00.000Z",
+      "updatedAt": "2026-12-17T10:30:00.000Z"
+    },
+    {
+      "id": "n3",
+      "title": "Lingdeo oil distribution",
+      "message": "Oil distribution for Lingdeo village will begin at 10:00 AM on December 20.",
+      "audience": "specific-village",
+      "village": "Lingdeo",
+      "createdAt": "2026-12-16T12:00:00.000Z",
+      "updatedAt": "2026-12-16T12:00:00.000Z"
+    }
+  ],
+  "stock": [
+    {
+      "id": "s1",
+      "itemName": "Premium Rice",
+      "category": "Rice",
+      "quantity": 2500,
+      "unit": "kg",
+      "reorderLevel": 500,
+      "updatedAt": "2026-12-18T09:00:00.000Z"
+    },
+    {
+      "id": "s2",
+      "itemName": "Wheat",
+      "category": "Wheat",
+      "quantity": 1800,
+      "unit": "kg",
+      "reorderLevel": 400,
+      "updatedAt": "2026-12-18T09:00:00.000Z"
+    },
+    {
+      "id": "s3",
+      "itemName": "Sugar",
+      "category": "Sugar",
+      "quantity": 900,
+      "unit": "kg",
+      "reorderLevel": 300,
+      "updatedAt": "2026-12-18T09:00:00.000Z"
+    },
+    {
+      "id": "s4",
+      "itemName": "Sunflower Oil",
+      "category": "Oil",
+      "quantity": 180,
+      "unit": "litre",
+      "reorderLevel": 100,
+      "updatedAt": "2026-12-18T09:00:00.000Z"
+    },
+    {
+      "id": "s5",
+      "itemName": "Toor Dal",
+      "category": "Pulses",
+      "quantity": 420,
+      "unit": "kg",
+      "reorderLevel": 150,
+      "updatedAt": "2026-12-18T09:00:00.000Z"
+    }
+  ],
+  "distributionRecords": [
+    {
+      "id": "d1",
+      "stockId": "s1",
+      "itemName": "Premium Rice",
+      "category": "Rice",
+      "quantity": 120,
+      "unit": "kg",
+      "village": "Lingdeo",
+      "villageAdminId": "2",
+      "villageAdminName": "Sagar Shinde",
+      "notes": "Monthly household distribution",
+      "distributedAt": "2026-12-18T11:00:00.000Z"
+    },
+    {
+      "id": "d2",
+      "stockId": "s2",
+      "itemName": "Wheat",
+      "category": "Wheat",
+      "quantity": 100,
+      "unit": "kg",
+      "village": "Akole",
+      "villageAdminId": "5",
+      "villageAdminName": "Kiran Pawar",
+      "notes": "Monthly wheat allocation",
+      "distributedAt": "2026-12-17T15:30:00.000Z"
+    },
+    {
+      "id": "d3",
+      "stockId": "s3",
+      "itemName": "Sugar",
+      "category": "Sugar",
+      "quantity": 75,
+      "unit": "kg",
+      "village": "Rajur",
+      "villageAdminId": "iXQKg4ZGukE",
+      "villageAdminName": "Prasad",
+      "notes": "Emergency sugar distribution",
+      "distributedAt": "2026-12-16T14:20:00.000Z"
+    },
+    {
+      "id": "d4",
+      "stockId": "s4",
+      "itemName": "Sunflower Oil",
+      "category": "Oil",
+      "quantity": 40,
+      "unit": "litre",
+      "village": "Lingdeo",
+      "villageAdminId": "2",
+      "villageAdminName": "Sagar Shinde",
+      "notes": "Oil packets distributed",
+      "distributedAt": "2026-12-15T10:45:00.000Z"
+    },
+    {
+      "id": "d5",
+      "stockId": "s5",
+      "itemName": "Toor Dal",
+      "category": "Pulses",
+      "quantity": 60,
+      "unit": "kg",
+      "village": "Akole",
+      "villageAdminId": "5",
+      "villageAdminName": "Kiran Pawar",
+      "notes": "Pulse distribution completed",
+      "distributedAt": "2026-12-14T13:10:00.000Z"
+    }
+  ],
+  "collectionSlots": [],
   "complaints": [
     {
       "id": "c1",
