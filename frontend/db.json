@@ -75,5 +75,77 @@
   ],
   "notifications": [],
   "stock": [],
-  "distributionRecords": []
+  "distributionRecords": [],
+  "complaints": [
+    {
+      "id": "c1",
+      "userId": "1",
+      "userName": "jay",
+      "userEmail": "jay@gmail.com",
+      "village": "Lingdeo",
+      "subject": "Ration quantity is incorrect",
+      "description": "The rice quantity received in the latest distribution was less than the amount recorded.",
+      "status": "open",
+      "response": "",
+      "createdAt": "2026-12-18T09:30:00.000Z",
+      "updatedAt": "2026-12-18T09:30:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "c2",
+      "userId": "4",
+      "userName": "Priya Jadhav",
+      "userEmail": "priya@gmail.com",
+      "village": "Akole",
+      "subject": "Sugar distribution card delay",
+      "description": "My ration card was not accepted during the sugar distribution held yesterday.",
+      "status": "open",
+      "response": "",
+      "createdAt": "2026-12-17T14:15:00.000Z",
+      "updatedAt": "2026-12-17T14:15:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "c3",
+      "userId": "6",
+      "userName": "Sneha Gaikwad",
+      "userEmail": "sneha@gmail.com",
+      "village": "Rajur",
+      "subject": "Village admin unavailable",
+      "description": "The village office was closed during its announced ration distribution hours.",
+      "status": "resolved",
+      "response": "The distribution schedule has been corrected and a notice was sent to Rajur residents.",
+      "createdAt": "2026-12-15T11:00:00.000Z",
+      "updatedAt": "2026-12-16T10:20:00.000Z",
+      "resolvedAt": "2026-12-16T10:20:00.000Z"
+    },
+    {
+      "id": "c4",
+      "userId": "zg-8sCgRII0",
+      "userName": "Aniket",
+      "userEmail": "aniket@gmail.com",
+      "village": "Dharashiv",
+      "subject": "Expired oil packet",
+      "description": "One oil packet from the last distribution has an expired manufacturing batch.",
+      "status": "open",
+      "response": "",
+      "createdAt": "2026-12-14T16:45:00.000Z",
+      "updatedAt": "2026-12-14T16:45:00.000Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "c5",
+      "userId": "RNJqyiO7EME",
+      "userName": "Adesh",
+      "userEmail": "adesh@gmail.com",
+      "village": "Lingdeo",
+      "subject": "Name missing from distribution list",
+      "description": "My name is missing from the monthly distribution register despite having a valid ration card.",
+      "status": "resolved",
+      "response": "The register has been updated and the missing record has been added for Adesh.",
+      "createdAt": "2026-12-12T08:10:00.000Z",
+      "updatedAt": "2026-12-13T12:30:00.000Z",
+      "resolvedAt": "2026-12-13T12:30:00.000Z"
+    }
+  ]
 }

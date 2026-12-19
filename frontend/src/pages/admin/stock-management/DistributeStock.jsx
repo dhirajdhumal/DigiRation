@@ -105,6 +105,36 @@ const DistributeStock = () => {
     }
 
     try {
+      const currentStockResponse = await fetch(`${STOCK_URL}/${selectedStock.id}`)
+
+      if (currentStockResponse.status === 404) {
+        throw new Error('This stock item no longer exists. Reload the page or recreate the stock item.')
+      }
+
+      if (!currentStockResponse.ok) {
+        throw new Error(`Failed to verify stock (${currentStockResponse.status})`)
+      }
+
+      const currentStock = await currentStockResponse.json()
+      const currentQuantity = Number(currentStock.quantity)
+
+      if (quantity > currentQuantity) {
+        throw new Error(`Only ${currentQuantity} ${currentStock.unit} is available.`)
+      }
+
+      const stockResponse = await fetch(`${STOCK_URL}/${selectedStock.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          quantity: currentQuantity - quantity,
+          updatedAt: new Date().toISOString(),
+        }),
+      })
+
+      if (!stockResponse.ok) {
+        throw new Error(`Failed to update stock (${stockResponse.status})`)
+      }
+
       const recordResponse = await fetch(RECORDS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -112,20 +142,12 @@ const DistributeStock = () => {
       })
 
       if (!recordResponse.ok) {
+        await fetch(`${STOCK_URL}/${selectedStock.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ quantity: currentQuantity, updatedAt: new Date().toISOString() }),
+        })
         throw new Error(`Failed to create distribution record (${recordResponse.status})`)
-      }
-
-      const stockResponse = await fetch(`${STOCK_URL}/${selectedStock.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          quantity: Number(selectedStock.quantity) - quantity,
-          updatedAt: new Date().toISOString(),
-        }),
-      })
-
-      if (!stockResponse.ok) {
-        throw new Error(`Distribution saved but stock update failed (${stockResponse.status})`)
       }
 
       setMessage(`Distributed ${quantity} ${selectedStock.unit} of ${selectedStock.itemName} to ${selectedAdmin.village || 'the selected village'}.`)
