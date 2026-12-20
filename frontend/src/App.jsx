@@ -22,6 +22,7 @@ const App = () => {
             <Route path='/admin/*' element={<AdminRoutes />} />
             <Route path='/' element={<Login />} /> 
             <Route path='/register' element={<Register />} />
+            
           </Routes>
         </BrowserRouter>
     </div>
