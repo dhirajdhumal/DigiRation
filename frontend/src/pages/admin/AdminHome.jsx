@@ -3,6 +3,7 @@ import { AuthContext } from '../../context/auth-context/AuthContextProvider'
 import { useNavigate } from 'react-router-dom'
 
 const API_BASE = 'https://digiration-api.onrender.com'
+const REFRESH_INTERVAL = 10000
 
 const AdminHome = () => {
   const { user } = useContext(AuthContext)
@@ -19,15 +20,19 @@ const AdminHome = () => {
     if (!user || user.role !== 'admin') return
 
     const loadStats = async () => {
-      setLoadingStats(true)
-
       try {
         const [stockResponse, usersResponse, recordsResponse, complaintsResponse] = await Promise.all([
-          fetch(`${API_BASE}/stock`),
-          fetch(`${API_BASE}/users`),
-          fetch(`${API_BASE}/distributionRecords`),
-          fetch(`${API_BASE}/complaints`),
+          fetch(`${API_BASE}/stock`, { cache: 'no-store' }),
+          fetch(`${API_BASE}/users`, { cache: 'no-store' }),
+          fetch(`${API_BASE}/distributionRecords`, { cache: 'no-store' }),
+          fetch(`${API_BASE}/complaints`, { cache: 'no-store' }),
         ])
+
+        const failedResponse = [stockResponse, usersResponse, recordsResponse, complaintsResponse]
+          .find((response) => !response.ok)
+        if (failedResponse) {
+          throw new Error(`Failed to load dashboard statistics (${failedResponse.status})`)
+        }
 
         const [stock, users, distributions, complaints] = await Promise.all([
           stockResponse.json(),
@@ -50,6 +55,9 @@ const AdminHome = () => {
     }
 
     loadStats()
+    const intervalId = window.setInterval(loadStats, REFRESH_INTERVAL)
+
+    return () => window.clearInterval(intervalId)
   }, [user])
 
   const stockActions = [
@@ -151,7 +159,7 @@ const AdminHome = () => {
           <div className="col-6 col-lg-3">
             <div className="form-container text-center h-100 py-3">
               <strong className="heading-text fs-3 d-block">{loadingStats ? '-' : stats.complaints}</strong>
-              <span className="secondary-text">Open complaints</span>
+              <span className="secondary-text">Open complaints (updates every 10 seconds)</span>
             </div>
           </div>
         </div>

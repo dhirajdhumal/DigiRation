@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 const USERS_URL = 'https://digiration-api.onrender.com/users'
 const COMPLAINTS_URL = 'https://digiration-api.onrender.com/complaints'
+const REFRESH_INTERVAL = 10000
 
 const UserComplaints = () => {
   const [complaints, setComplaints] = useState([])
@@ -13,14 +14,16 @@ const UserComplaints = () => {
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
 
-  const loadData = async () => {
-    setLoading(true)
-    setMessage('')
+  const loadData = useCallback(async (showLoading = true) => {
+    if (showLoading) {
+      setLoading(true)
+      setMessage('')
+    }
 
     try {
       const [complaintsResponse, usersResponse] = await Promise.all([
-        fetch(COMPLAINTS_URL),
-        fetch(USERS_URL),
+        fetch(COMPLAINTS_URL, { cache: 'no-store' }),
+        fetch(USERS_URL, { cache: 'no-store' }),
       ])
 
       if (!complaintsResponse.ok) {
@@ -43,13 +46,16 @@ const UserComplaints = () => {
     } catch (error) {
       setMessage(error.message)
     } finally {
-      setLoading(false)
+      if (showLoading) setLoading(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
     loadData()
-  }, [])
+    const intervalId = window.setInterval(() => loadData(false), REFRESH_INTERVAL)
+
+    return () => window.clearInterval(intervalId)
+  }, [loadData])
 
   const getUser = (complaint) => {
     if (complaint.userId) {
@@ -161,7 +167,7 @@ const UserComplaints = () => {
         <div className="d-flex justify-content-between align-items-center mb-4">
           <div>
             <h2 className="heading-text mb-1">User Complaints</h2>
-            <p className="secondary-text mb-0">Review, respond to, and resolve user complaints.</p>
+            <p className="secondary-text mb-0">Review, respond to, and resolve user complaints. New complaints appear within 10 seconds.</p>
           </div>
           <div className="d-flex gap-2">
             <div className="card-background border rounded px-3 py-2 text-center">
