@@ -159,7 +159,7 @@ const AdminHome = () => {
           <div className="col-6 col-lg-3">
             <div className="form-container text-center h-100 py-3">
               <strong className="heading-text fs-3 d-block">{loadingStats ? '-' : stats.complaints}</strong>
-              <span className="secondary-text">Open complaints (updates every 10 seconds)</span>
+              <span className="secondary-text">Open Complaints</span>
             </div>
           </div>
         </div>
