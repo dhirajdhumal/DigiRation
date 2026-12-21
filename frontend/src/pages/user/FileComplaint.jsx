@@ -1,7 +1,8 @@
-import { useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import { AuthContext } from '../../context/auth-context/AuthContextProvider'
 
 const COMPLAINTS_URL = 'https://digiration-api.onrender.com/complaints'
+const REFRESH_INTERVAL = 10000
 
 const FileComplaint = () => {
   const { user } = useContext(AuthContext)
@@ -9,9 +10,9 @@ const FileComplaint = () => {
   const [form, setForm] = useState({ subject: '', description: '' })
   const [message, setMessage] = useState('')
 
-  const loadComplaints = async () => {
+  const loadComplaints = useCallback(async () => {
     try {
-      const response = await fetch(COMPLAINTS_URL)
+      const response = await fetch(COMPLAINTS_URL, { cache: 'no-store' })
       if (!response.ok) throw new Error(`Failed to load complaints (${response.status})`)
 
       const data = await response.json()
@@ -22,11 +23,16 @@ const FileComplaint = () => {
     } catch (error) {
       setMessage(error.message)
     }
-  }
+  }, [user])
 
   useEffect(() => {
-    if (user) loadComplaints()
-  }, [user])
+    if (!user) return
+
+    loadComplaints()
+    const intervalId = window.setInterval(loadComplaints, REFRESH_INTERVAL)
+
+    return () => window.clearInterval(intervalId)
+  }, [loadComplaints, user])
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -66,7 +72,7 @@ const FileComplaint = () => {
   return (
     <main className="main-background px-3 py-4" style={{ minHeight: '100vh' }}>
       <div className="container-xl">
-        <div className="mb-4"><h2 className="heading-text mb-1">File Complaint</h2><p className="secondary-text mb-0">Submit an issue and track your previous complaints.</p></div>
+        <div className="mb-4"><h2 className="heading-text mb-1">File Complaint</h2><p className="secondary-text mb-0">Submit an issue and track your previous complaints. Status updates appear within 10 seconds.</p></div>
         {message && <div className="alert alert-light border" role="status">{message}</div>}
 
         <div className="row g-4">
